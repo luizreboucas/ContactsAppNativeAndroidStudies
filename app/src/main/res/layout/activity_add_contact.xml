@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
+    <data>
+        <variable
+            name="contact"
+            type="com.example.contactsmanager.models.Contact" />
+        <variable
+            name="clickHandler"
+            type="com.example.contactsmanager.handlers.AddContactClickHandler" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        >
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_margin="20dp"
+            android:id="@+id/newName"
+            android:text="@={contact.name}"
+            android:hint="Name"/>
+        <EditText
+            android:id="@+id/newEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@={contact.email}"
+            app:layout_constraintTop_toBottomOf="@+id/newName"
+            android:layout_margin="20dp"
+            android:hint="Email"/>
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="20dp"
+            android:onClick="@{clickHandler::add}"
+            app:layout_constraintTop_toBottomOf="@+id/newEmail"
+            android:text="Adicionar"
+            android:textSize="20sp"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

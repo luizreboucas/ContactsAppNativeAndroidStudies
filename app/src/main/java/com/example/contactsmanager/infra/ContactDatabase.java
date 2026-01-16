@@ -1,0 +1,27 @@
+package com.example.contactsmanager.infra;
+
+import android.content.Context;
+
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+
+import com.example.contactsmanager.daos.ContactDAO;
+import com.example.contactsmanager.models.Contact;
+
+@Database(entities = {Contact.class}, version = 1)
+public abstract class ContactDatabase extends RoomDatabase {
+    public abstract ContactDAO getContactDAO();
+    private static ContactDatabase dbInstance;
+
+    public static synchronized ContactDatabase getInstance(Context context){
+        if(dbInstance == null){
+            dbInstance = Room.databaseBuilder(
+                    context.getApplicationContext(),
+                    ContactDatabase.class,
+                    "contacts_db"
+            ).build();
+        }
+        return dbInstance;
+    }
+}
